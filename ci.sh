@@ -48,6 +48,4 @@ pip install --upgrade --group test .
 mkdir empty
 cd empty
 
-pytest -W error -ra -v --pyargs sniffio --cov=sniffio --cov-config=../.coveragerc --verbose
-
-bash <(curl -s https://codecov.io/bash)
+pytest -W error -ra -v --pyargs sniffio --cov=sniffio --cov-config=../.coveragerc --cov-report=term --cov-report=xml:../coverage.xml --verbose
