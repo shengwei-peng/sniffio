@@ -27,6 +27,11 @@ jobs:
         env:
           # Should match 'name:' up above
           JOB_NAME: 'Windows (${{ matrix.python }})'
+      - name: Upload coverage to Codecov
+        uses: codecov/codecov-action@v7
+        with:
+          name: Windows (${{ matrix.python }})
+          files: ./coverage.xml
 
   Ubuntu:
     name: 'Ubuntu (${{ matrix.python }}${{ matrix.extra_name }})'
@@ -58,6 +63,12 @@ jobs:
           CHECK_FORMATTING: '${{ matrix.check_formatting }}'
           # Should match 'name:' up above
           JOB_NAME: 'Ubuntu (${{ matrix.python }}${{ matrix.extra_name }})'
+      - name: Upload coverage to Codecov
+        if: matrix.check_formatting != '1'
+        uses: codecov/codecov-action@v7
+        with:
+          name: Ubuntu (${{ matrix.python }}${{ matrix.extra_name }})
+          files: ./coverage.xml
 
   macOS:
     name: 'macOS (${{ matrix.python }})'
@@ -86,6 +97,11 @@ jobs:
         env:
           # Should match 'name:' up above
           JOB_NAME: 'macOS (${{ matrix.python }})'
+      - name: Upload coverage to Codecov
+        uses: codecov/codecov-action@v7
+        with:
+          name: macOS (${{ matrix.python }})
+          files: ./coverage.xml
 
   alls-green:
     if: always()
